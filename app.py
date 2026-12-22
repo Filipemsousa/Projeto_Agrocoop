@@ -86,8 +86,12 @@ def tela_acesso():
                 novo = st.text_input("E-mail", placeholder="Digite seu@email.com", key="novo_email").strip().lower()
                 s1 = st.text_input("Senha (mínimo 8 caracteres)", type="password")
                 s2 = st.text_input("Repita a senha", type="password")
+                aceite = st.checkbox("Concordo com os termos da [LGPD]"
+                                     "(https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm)")
                 if st.form_submit_button("Criar conta", type="primary"):
-                    if not nome or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", novo):
+                    if not aceite:
+                        st.error("Para criar a conta, é necessário concordar com os termos da LGPD.")
+                    elif not nome or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", novo):
                         st.error("Informe seu nome e um e-mail válido.")
                     elif len(s1) < 8 or s1 != s2:
                         st.error("A senha precisa ter 8 caracteres ou mais e ser igual nos dois campos.")
@@ -95,7 +99,6 @@ def tela_acesso():
                         st.success("Conta criada. Abra a aba Entrar para acessar.")
                     else:
                         st.error("Este e-mail já tem cadastro.")
-
 
 # ---------- Páginas ----------
 def inicio():
